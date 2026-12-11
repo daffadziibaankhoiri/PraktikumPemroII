@@ -194,7 +194,7 @@ public class SaleController {
     public void handleDeleteSale(){
         Sale selectedSale = saleTable.getSelectionModel().getSelectedItem();
         if (selectedSale == null) {
-            showAlert("Selection Error", "Please select a sale from the table to edit");
+            showAlert("Selection Error", "Please select a sale from the table to delete");
             return;
         }
         saleService.deleteSale(selectedSale.getSale_id());
