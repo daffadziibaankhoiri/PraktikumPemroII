@@ -138,9 +138,6 @@ public class SaleController {
             int bookId = selectedBook.getBookId();
             int customerId = selectedCustomer.getCustomerId();
             int  quantity = Integer.parseInt(quantityField.getText());
-            if(quantity > selectedBook.getStock()){
-                showAlert("Validation Error", "Quantity exceeded");
-            }
             Sale sale = new Sale(0, quantity ,
                     Double.parseDouble(totalPriceField.getText()),
                     Date.valueOf(saleDateField.getValue()),
@@ -179,11 +176,8 @@ public class SaleController {
         int bookId = selectedBook.getBookId();
         int customerId = selectedCustomer.getCustomerId();
         int  quantity = Integer.parseInt(quantityField.getText());
-        if(quantity > selectedBook.getStock()){
-            showAlert("Validation Error", "Quantity exceeded");
-        }
         try {
-            selectedSale.setQuantity(Integer.parseInt(quantityField.getText()));
+            selectedSale.setQuantity(quantity);
             selectedSale.setTotal_price(Double.parseDouble(totalPriceField.getText()));
             selectedSale.setSale_date(Date.valueOf(saleDateField.getValue()));
             selectedSale.setCustomer_id(customerId);
@@ -199,14 +193,10 @@ public class SaleController {
     @FXML
     public void handleDeleteSale(){
         Sale selectedSale = saleTable.getSelectionModel().getSelectedItem();
-        Book selectedBook = bookComboBox.getValue();
         if (selectedSale == null) {
             showAlert("Selection Error", "Please select a sale from the table to edit");
             return;
         }
-        int newBookStock = selectedBook.getStock() + selectedSale.getQuantity();
-        selectedBook.setStock(newBookStock);
-        bookService.updateBook(selectedBook);
         saleService.deleteSale(selectedSale.getSale_id());
         loadSale();
         clearFields();
