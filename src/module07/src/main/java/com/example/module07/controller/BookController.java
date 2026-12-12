@@ -34,8 +34,7 @@ public class BookController {
     private final BookService bookService = new BookService();
 
     @FXML
-    public void initialize()
-    {
+    public void initialize() {
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
         authorColumn.setCellValueFactory(new PropertyValueFactory<>("author"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
@@ -44,7 +43,7 @@ public class BookController {
         loadBook();
 
         bookTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, selectedBook) -> {
-            if(selectedBook != null){
+            if (selectedBook != null) {
                 titleField.setText(selectedBook.getTitle());
                 authorField.setText(selectedBook.getAuthor());
                 priceField.setText(String.valueOf(selectedBook.getPrice()));
@@ -53,10 +52,11 @@ public class BookController {
         });
     }
 
-    private void loadBook(){
+    private void loadBook() {
         bookTable.setItems(bookService.findAllBooks());
     }
-    private void showAlert(String title, String message){
+
+    private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(title);
         alert.setHeaderText(null);
@@ -64,8 +64,7 @@ public class BookController {
         alert.showAndWait();
     }
 
-    private void clearFields()
-    {
+    private void clearFields() {
         titleField.clear();
         authorField.clear();
         priceField.clear();
@@ -73,23 +72,21 @@ public class BookController {
     }
 
     @FXML
-    private void handleAddBook()
-    {
+    private void handleAddBook() {
         try {
-            Book book =  new Book(0, titleField.getText(), authorField.getText(), Double.parseDouble(priceField.getText()), Integer.parseInt(stockField.getText()));
+            Book book = new Book(0, titleField.getText(), authorField.getText(), Double.parseDouble(priceField.getText()), Integer.parseInt(stockField.getText()));
             bookService.addBook(book);
             loadBook();
             clearFields();
-        }catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             showAlert("Validation Error", e.getMessage());
         }
     }
 
     @FXML
-    private void handleDeleteBook()
-    {
+    private void handleDeleteBook() {
         Book selectedBook = bookTable.getSelectionModel().getSelectedItem();
-        if(selectedBook == null){
+        if (selectedBook == null) {
             showAlert("Selection Error", "Please select a book from the table to delete");
             return;
         }
@@ -101,10 +98,9 @@ public class BookController {
     }
 
     @FXML
-    private void handleEditBook()
-    {
+    private void handleEditBook() {
         Book selectedBook = bookTable.getSelectionModel().getSelectedItem();
-        if(selectedBook == null){
+        if (selectedBook == null) {
             showAlert("Selection Error", "Please select a book from the table to edit");
             return;
         }
@@ -118,15 +114,13 @@ public class BookController {
             bookService.updateBook(selectedBook);
             loadBook();
             clearFields();
-        }catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             showAlert("Validation Error", e.getMessage());
         }
     }
-    public void refreshData(){
+
+    public void refreshData() {
         loadBook();
         clearFields();
-    }
-    public void updateStock(Book book){
-        bookService.updateBook(book);
     }
 }
