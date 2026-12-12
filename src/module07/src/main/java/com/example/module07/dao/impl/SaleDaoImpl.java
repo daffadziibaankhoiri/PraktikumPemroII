@@ -59,7 +59,6 @@ public class SaleDaoImpl implements SaleDao {
         try (Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(query)){
 
-
             ps.setInt(1, sale.getQuantity());
             ps.setDouble(2, sale.getTotal_price());
             ps.setDate(3, sale.getSale_date());

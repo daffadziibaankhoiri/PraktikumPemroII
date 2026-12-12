@@ -29,7 +29,7 @@ public class SaleService {
 
     public void validateSale(Sale sale) {
         if (sale.getQuantity() <= 0 || sale.getTotal_price() <= 0 || sale.getSale_date() == null || sale.getCustomer_id() <= 0 || sale.getBook_id() <= 0) {
-            throw new IllegalArgumentException("All Book fields must be filled");
+            throw new IllegalArgumentException("All Sale fields must be filled");
         }
     }
 }

@@ -51,8 +51,6 @@ public class BookController {
                 stockField.setText(String.valueOf(selectedBook.getStock()));
             }
         });
-
-
     }
 
     private void loadBook(){
