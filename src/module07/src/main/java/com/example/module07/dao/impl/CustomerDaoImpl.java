@@ -48,7 +48,7 @@ public class CustomerDaoImpl implements CustomerDao {
     }
 
     @Override
-    public void updateCusomer(Customer customer) {
+    public void updateCustomer(Customer customer) {
         String query = "UPDATE customers SET name = ?, email = ?, phone = ? WHERE customer_id = ?;";
 
         try (Connection con = DatabaseConnection.getConnection();

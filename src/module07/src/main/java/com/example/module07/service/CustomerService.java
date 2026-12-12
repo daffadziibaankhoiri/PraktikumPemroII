@@ -18,7 +18,7 @@ public class CustomerService {
     }
     public void updateCustomer(Customer customer) {
         validateCustomer(customer);
-        customerDao.updateCusomer(customer);
+        customerDao.updateCustomer(customer);
     }
 
     public void deleteCustomer(int customerId) {
